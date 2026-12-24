@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>370,205 parcels in 103 seconds</title>
+<meta name="description" content="Every parcel of land in two New Jersey counties, matched to its town and checked against the flood maps by a Spark job, played back ten times faster.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 3l5-1v6l-5 1z' fill='%23ffa552'/><path d='M7 2l8 1v5l-8-1z' fill='%23ff9db5'/><path d='M1 10l8-1 6 1v4l-14 1z' fill='%231d4ed8'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="map" aria-label="Map of every parcel in Mercer and Middlesex counties, New Jersey"></canvas>
+<canvas id="names" aria-hidden="true"></canvas>
+<header>
+  <h1 id="number">0</h1>
+  <p id="words">opening 370,205 parcels</p>
+</header>
+<p id="clock"><b>0</b> s</p>
+<p id="here" hidden></p>
+<footer>
+  <button id="again">run it again</button>
+  <label>go to <select id="town"><option value="">both counties</option></select></label>
+  <a href="https://www.suryagopinath.com/papers/Gopinath_Land_Feasibility_Pipeline.pdf">the paper</a>
+  <a href="https://github.com/surya0901/nj-land-feasibility-pipeline">code</a>
+</footer>
+<script type="module" src="map.js"></script>
+</body>
+</html>

@@ -2,6 +2,10 @@
 
 Code and data for the paper **"Design and Evaluation of a Cloud-Native Geospatial Data Pipeline for Automated Land-Feasibility Analysis"** by Surya Gopinath (Rutgers University, 2026).
 
+**[See every parcel on a map](https://surya0901.github.io/nj-land-feasibility-pipeline/)** and watch the 103 second run again, ten times faster.
+
+[![Every parcel in Mercer and Middlesex counties, coloured by town, the ones touching a flood zone in blue](docs/map.jpg)](https://surya0901.github.io/nj-land-feasibility-pipeline/)
+
 The repository has two parts:
 
 1. **Batch spatial pipeline** (`src/spatial_job.py`). A PySpark job that validates 370,205 parcel polygons from Mercer and Middlesex counties, NJ, assigns each parcel to one of 564 municipalities with a broadcast STR-tree, and computes how much of each parcel lies inside a FEMA special flood hazard area using a grid-partitioned filter-and-refine join.
@@ -41,6 +45,20 @@ python src/spatial_job.py --bundle data/parcels_flood_bundle.jsonl.gz \
 The job prints one `RESULT` line with record counts, data-quality counts, candidate pairs, flooded parcels and per-stage timings.
 
 Options: `--fraction` (sample size), `--cores` (Spark local threads), `--cell` (grid cell size in feet, default 5000), `--out` (Parquet output path), `--naive_check` (also report the all-pairs count).
+
+## The map
+
+`docs/` is the map, one page without a framework. All 370,205 parcel outlines are in `parcels.bin.gz` (3.1 MB, corners stored as differences on a 3.5 foot grid), cut into triangles by a worker and drawn with WebGL2. Tap a parcel for its town, size and how much of it is in a flood hazard area.
+
+The replay uses the stage timings of the third full run in `results/spatial_runs.jsonl`: 7.9 s reading, 15.3 s for towns, 70.6 s for flood zones, 8.3 s writing. The log does not say which grid cell finished when, so the order in which the cells light up is random.
+
+```bash
+pip install shapely numpy
+python scripts/build_web_map.py     # writes docs/parcels.bin.gz and docs/map.json again
+python -m http.server -d docs
+```
+
+`build_web_map.py` does both joins again with shapely on one machine, without Spark. It finds the same 19,879 flooded parcels and matches the same 370,175 parcels to a town.
 
 ## Reproduce the paper's timing experiments
 
@@ -87,3 +105,5 @@ All geometry is in NJ State Plane (EPSG:3424, US feet). Each line of the bundle 
 ## License
 
 Code is released under the MIT License. Data files are derived from public New Jersey and FEMA datasets and remain subject to their original terms.
+
+The map also contains [earcut](https://github.com/mapbox/earcut) (ISC) and the [Overpass](https://github.com/RedHatOfficial/Overpass) typeface (SIL Open Font License).
