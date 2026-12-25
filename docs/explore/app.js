@@ -679,6 +679,8 @@ try {
 } catch (e) {
   document.body.classList.remove('loading');
   if (e.code !== 'webgl') throw e;
+  // nothing here works without the map, so no control is left standing
+  document.body.classList.add('bare');
   $('count').innerHTML = '';
   say('This browser cannot draw the map, because WebGL2 is off or missing. Most current browsers on a phone or a computer can.');
 }

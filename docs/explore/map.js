@@ -55,7 +55,6 @@ export class FieldMap extends EventTarget {
     // the two can never be a frame apart
     const base = (this.base = document.createElement('canvas'));
     this.top = top;
-    this.pen = top.getContext('2d', { alpha: false });
     this.view = { x: 0, y: 0, k: 0.01 };
     this.pad = { left: 0, right: 0, top: 0, bottom: 0 };
     this.least = 0.25;
@@ -68,6 +67,7 @@ export class FieldMap extends EventTarget {
     const gl = base.getContext('webgl2', { antialias: true, stencil: true, alpha: false, powerPreference: 'high-performance' });
     if (!gl) throw Object.assign(new Error('WebGL2 is not available'), { code: 'webgl' });
     this.gl = gl;
+    this.pen = top.getContext('2d', { alpha: false });
     base.addEventListener('webglcontextlost', (e) => (e.preventDefault(), this.dispatchEvent(new Event('lost'))));
     this.flat = this.#program(FLAT, ['scale', 'shift', 'fill', 'waves']);
     this.ink = this.#program(PARCELS, ['scale', 'shift', 'info', 'least', 'speck', 'wave', 'low', 'high']);

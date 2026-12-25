@@ -586,6 +586,16 @@ details[open] summary::after {
   visibility: hidden;
 }
 
+/* no WebGL2: only the question and the reason are left */
+.bare #scale,
+.bare #areas,
+.bare #do,
+.bare #list,
+.bare #corner,
+.bare #tools {
+  display: none;
+}
+
 /* ---------- a low window ---------- */
 
 @media (min-width: 761px) and (max-height: 800px) {

@@ -360,6 +360,19 @@ async def replay(browser, base, shots):
     await c.close()
 
 
+async def without_webgl(browser, base, shots):
+    print('A browser without WebGL2')
+    c = await browser.new_context(viewport={'width': 1040, 'height': 700})
+    await c.add_init_script("const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...a) { return kind.startsWith('webgl') ? null : get.call(this, kind, ...a) }")
+    v = Page(await c.new_page(), base, shots)
+    await v.go(ready=False)
+    await v.p.wait_for_selector('#notice:not([hidden])')
+    check('says what is missing', 'WebGL2 is off or missing' in await v.text('#notice'))
+    check('and leaves no control that does nothing', not any([await v.p.is_visible(q) for q in ('#dial', '#draw', '#copy', '#list', '#zoom', '#corner')]))
+    await v.shot('without-webgl')
+    await c.close()
+
+
 async def timings(browser, base, shots):
     """From opening the page to the first answer, and three questions, in a fresh browser with an empty cache."""
     rows = []
@@ -398,7 +411,7 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--shots')
     ap.add_argument('--chrome')
-    ap.add_argument('--only', choices=['desktop', 'phone', 'replay', 'timings'])
+    ap.add_argument('--only', choices=['desktop', 'phone', 'replay', 'bare', 'timings'])
     a = ap.parse_args()
     if a.shots:
         os.makedirs(a.shots, exist_ok=True)
@@ -411,7 +424,7 @@ async def main():
     base = f'http://127.0.0.1:{server.server_port}/'
     async with async_playwright() as p:
         b = await p.chromium.launch(args=FLAGS, **({'executable_path': a.chrome} if a.chrome else {}))
-        for name, visit in (('desktop', desktop), ('phone', phone), ('replay', replay), ('timings', timings)):
+        for name, visit in (('desktop', desktop), ('phone', phone), ('replay', replay), ('bare', without_webgl), ('timings', timings)):
             if a.only == name or (a.only is None and name != 'timings'):
                 await visit(b, base, a.shots)
         await b.close()
