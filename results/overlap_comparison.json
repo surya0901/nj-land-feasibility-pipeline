@@ -1,0 +1,68 @@
+{
+  "parcels": 370205,
+  "flooded": {
+    "spark": 19879,
+    "lab": 19864
+  },
+  "the methods cannot differ": {
+    "parcels": 367655,
+    "off by more than 0.1 points": 0,
+    "1 point": 0,
+    "10 points": 0,
+    "largest gap in points": 0.0146322
+  },
+  "and has some overlap": {
+    "parcels": 17329,
+    "off by more than 0.1 points": 0,
+    "1 point": 0,
+    "10 points": 0,
+    "largest gap in points": 0.0146322
+  },
+  "ground under two or more flood polygons": {
+    "parcels": 2125,
+    "off by more than 0.1 points": 374,
+    "1 point": 90,
+    "10 points": 10,
+    "largest gap in points": 57.1915514
+  },
+  "inside a hole of a flood polygon": {
+    "parcels": 362,
+    "off by more than 0.1 points": 310,
+    "1 point": 259,
+    "10 points": 154,
+    "largest gap in points": 100.0
+  },
+  "the parcel itself has a hole": {
+    "parcels": 184,
+    "off by more than 0.1 points": 134,
+    "1 point": 86,
+    "10 points": 5,
+    "largest gap in points": 15.4131757
+  },
+  "at least": {
+    "1%": {
+      "spark": 18670,
+      "lab": 18650
+    },
+    "10%": {
+      "spark": 15638,
+      "lab": 15606
+    },
+    "25%": {
+      "spark": 12573,
+      "lab": 12532
+    },
+    "50%": {
+      "spark": 9398,
+      "lab": 9314
+    },
+    "75%": {
+      "spark": 7405,
+      "lab": 7290
+    },
+    "90%": {
+      "spark": 6503,
+      "lab": 6356
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "browser": "158.0.8127.107",
+  "graphics": "software renderer, no graphics card",
+  "cores": 2,
+  "network": "files served from the same machine",
+  "rows": [
+    {
+      "screen": "desktop, 1440 by 900",
+      "seconds to the first answer": 0.64,
+      "KB for the first view": 1604,
+      "South River, first, ms": 5.9,
+      "South River, median of 20, ms": 0.8,
+      "Dunellen, first, ms": 0.9,
+      "Dunellen, median of 20, ms": 0.9,
+      "Both counties, first, ms": 13.5,
+      "Both counties, median of 20, ms": 3
+    },
+    {
+      "screen": "phone, 390 by 844",
+      "seconds to the first answer": 0.62,
+      "KB for the first view": 1733,
+      "South River, first, ms": 4.5,
+      "South River, median of 20, ms": 0.8,
+      "Dunellen, first, ms": 1.1,
+      "Dunellen, median of 20, ms": 1,
+      "Both counties, first, ms": 10.6,
+      "Both counties, median of 20, ms": 3
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+ "NONE": {
+  "share": 0,
+  "covered": 0,
+  "touching": 0
+ },
+ "FULL": {
+  "share": 1,
+  "covered": 10000,
+  "touching": 1
+ },
+ "HALF": {
+  "share": 0.5,
+  "covered": 5000,
+  "touching": 1
+ },
+ "EDGE": {
+  "share": 0,
+  "covered": 0,
+  "touching": 0
+ },
+ "CORNER": {
+  "share": 0,
+  "covered": 0,
+  "touching": 0
+ },
+ "TWICE": {
+  "share": 0.5,
+  "covered": 5000,
+  "touching": 2
+ },
+ "STACKED": {
+  "share": 0.25,
+  "covered": 2500,
+  "touching": 3
+ },
+ "DRY ISLAND": {
+  "share": 0.75,
+  "covered": 7500,
+  "touching": 1
+ },
+ "COURTYARD": {
+  "share": 0.5,
+  "covered": 3750,
+  "touching": 1
+ },
+ "TWO PARTS": {
+  "share": 0.3333333333333333,
+  "covered": 5000,
+  "touching": 1
+ }
+}

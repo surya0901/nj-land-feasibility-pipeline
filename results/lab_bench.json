@@ -1,0 +1,98 @@
+{
+  "dataset": {
+    "version": "b1bc25b3",
+    "parcels": 370205,
+    "floodPolygons": 7225,
+    "corners": 5648448,
+    "pieces": 256
+  },
+  "environment": {
+    "node": "v22.23.5",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 2,
+    "memoryGB": 8,
+    "os": "linux"
+  },
+  "rows": [
+    {
+      "question": "a few blocks in South River",
+      "corners": 48,
+      "square miles": 0.06,
+      "parcels": 163,
+      "at 25% or more": 71,
+      "pieces opened": "3 of 256",
+      "taken whole": 0,
+      "KB read": 127,
+      "boxes compared": 605,
+      "exact tests": 64,
+      "first, ms": 6.11,
+      "again, ms": 0.25,
+      "no index, ms": 11,
+      "new threshold, microseconds": 0.03
+    },
+    {
+      "question": "the South River preset",
+      "corners": 52,
+      "square miles": 1.21,
+      "parcels": 1221,
+      "at 25% or more": 459,
+      "pieces opened": "6 of 256",
+      "taken whole": 0,
+      "KB read": 259,
+      "boxes compared": 1542,
+      "exact tests": 190,
+      "first, ms": 18,
+      "again, ms": 0.67,
+      "no index, ms": 3.43,
+      "new threshold, microseconds": 0.02
+    },
+    {
+      "question": "the Dunellen and Middlesex preset",
+      "corners": 60,
+      "square miles": 1.69,
+      "parcels": 2644,
+      "at 25% or more": 999,
+      "pieces opened": "6 of 256",
+      "taken whole": 0,
+      "KB read": 239,
+      "boxes compared": 2038,
+      "exact tests": 241,
+      "first, ms": 7.75,
+      "again, ms": 0.93,
+      "no index, ms": 4.76,
+      "new threshold, microseconds": 0.03
+    },
+    {
+      "question": "a circle six miles wide around New Brunswick",
+      "corners": 48,
+      "square miles": 28.19,
+      "parcels": 26915,
+      "at 25% or more": 419,
+      "pieces opened": "16 of 256",
+      "taken whole": 12,
+      "KB read": 788,
+      "boxes compared": 3898,
+      "exact tests": 518,
+      "first, ms": 36,
+      "again, ms": 1.59,
+      "no index, ms": 15,
+      "new threshold, microseconds": 0.02
+    },
+    {
+      "question": "both counties",
+      "corners": 116,
+      "square miles": 613.45,
+      "parcels": 370205,
+      "at 25% or more": 12532,
+      "pieces opened": "35 of 256",
+      "taken whole": 221,
+      "KB read": 3330,
+      "boxes compared": 1375,
+      "exact tests": 8,
+      "first, ms": 103,
+      "again, ms": 2.92,
+      "no index, ms": 327,
+      "new threshold, microseconds": 0.04
+    }
+  ]
+}
